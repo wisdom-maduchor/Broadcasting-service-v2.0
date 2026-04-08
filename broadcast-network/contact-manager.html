@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Manager | The Broadcast Authority</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "on-background": "#dae2fd",
+                        "secondary-container": "#41495c",
+                        "on-surface-variant": "#c4c5d9",
+                        "on-surface": "#dae2fd",
+                        "surface-container-highest": "#2d3449",
+                        "primary": "#b7c4ff",
+                        "secondary-fixed-dim": "#bec6dd",
+                        "on-tertiary-container": "#c1ffca",
+                        "tertiary-fixed": "#62ff96",
+                        "on-secondary-fixed": "#131b2c",
+                        "surface-dim": "#0b1326",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#283044",
+                        "tertiary-fixed-dim": "#00e475",
+                        "background": "#0b1326",
+                        "secondary-fixed": "#dae2fa",
+                        "surface-tint": "#b7c4ff",
+                        "surface-bright": "#31394d",
+                        "on-primary-container": "#eeefff",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "primary-fixed": "#dce1ff",
+                        "on-error": "#690005",
+                        "on-tertiary": "#003918",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary-fixed": "#00210b",
+                        "on-tertiary-fixed-variant": "#005226",
+                        "on-secondary-fixed-variant": "#3f4759",
+                        "tertiary": "#00e475",
+                        "outline-variant": "#434656",
+                        "inverse-primary": "#054de9",
+                        "inverse-surface": "#dae2fd",
+                        "secondary": "#bec6dd",
+                        "on-primary-fixed": "#001551",
+                        "on-secondary-container": "#b0b8ce",
+                        "primary-container": "#285ef8",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#0039b4",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-variant": "#2d3449",
+                        "on-primary": "#002680",
+                        "surface-container-high": "#222a3d",
+                        "tertiary-container": "#007e3e",
+                        "on-secondary": "#283042",
+                        "outline": "#8e90a2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(11, 19, 38, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/30 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full bg-slate-950 w-64 border-r border-slate-800/50 z-50 shadow-2xl shadow-blue-900/5">
+<div class="p-6">
+<div class="text-lg font-black text-blue-400 uppercase tracking-widest">Broadcast Authority</div>
+<div class="text-[10px] text-tertiary uppercase tracking-[0.2em] mt-1 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Live Signal Active
+            </div>
+</div>
+<nav class="flex-1 px-2 py-4 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined">campaign</span> Campaigns
+            </a>
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined">leaderboard</span> Analytics
+            </a>
+<a class="flex items-center gap-3 bg-blue-600/10 text-blue-400 border-r-4 border-blue-400 py-3 px-4" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">contacts</span> Contacts
+            </a>
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined">manage_accounts</span> User Management
+            </a>
+</nav>
+<div class="p-4 border-t border-slate-900/50">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-3 rounded-xl uppercase tracking-wider text-xs hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> New Broadcast
+            </button>
+</div>
+<div class="px-2 pb-6 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span> Support
+            </a>
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 lg:left-64 z-40 bg-slate-950/80 backdrop-blur-xl h-16 flex items-center justify-between px-8 border-b border-slate-900/0">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold tracking-tighter text-blue-400">Contact Manager</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-slate-900/50 rounded-full px-4 py-1.5 border border-outline-variant/10">
+<span class="material-symbols-outlined text-sm text-slate-400">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-slate-200 placeholder:text-slate-500 w-48" placeholder="Search signals..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-slate-400 hover:text-blue-300 transition-all">notifications</button>
+<button class="material-symbols-outlined text-slate-400 hover:text-blue-300 transition-all">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a creative director in soft studio lighting with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD72x25__BtFsh6d2oTAn9W0dHufOoj4l0YtdmMVLwOGc7_e2-SFqMOahmkjIFX7qHXvYzET3mnXyUJbN44eUk7ehv8QeJMi8HlulpdLjhtI5CqOvCQ1E9bjW_mqzU9c0MuzTF-Yx4NAMAvJiFN4jkxP-8bMblB-6fhrodz6OFm4xDoijk95z9YeKgLAjROkTj3Isq2W0l3FTauZBrIZzxubIpckcOB7X2WC30thCBqqqW8hNu2KvzhH9q3uFUo5EZiLGIWur2KkA8g"/>
+</div>
+</div>
+</div>
+</header>
+<div class="mt-16 p-8 space-y-8 flex-1">
+<!-- Hero Stats / Segment Overview (Asymmetric) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 bg-surface-container-low rounded-xl p-8 relative overflow-hidden group">
+<div class="relative z-10">
+<span class="text-tertiary text-xs font-bold tracking-[0.2em] uppercase">Audience Health</span>
+<h2 class="text-3xl font-extrabold text-on-surface mt-2 mb-4 leading-tight">12,840 Active Signals</h2>
+<p class="text-on-surface-variant max-w-md text-sm leading-relaxed">Your broadcast audience has grown by 12% this month. Segmentation is currently optimized for the Q4 high-priority campaign window.</p>
+<div class="flex gap-4 mt-8">
+<div class="px-4 py-2 bg-slate-900/80 rounded-lg border border-outline-variant/10">
+<span class="block text-[10px] uppercase tracking-widest text-slate-500">Deliverability</span>
+<span class="text-lg font-bold text-blue-400">99.2%</span>
+</div>
+<div class="px-4 py-2 bg-slate-900/80 rounded-lg border border-outline-variant/10">
+<span class="block text-[10px] uppercase tracking-widest text-slate-500">Opt-outs</span>
+<span class="text-lg font-bold text-error">0.4%</span>
+</div>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute right-0 bottom-0 top-0 w-1/2 bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
+<div class="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/5 blur-[100px] rounded-full group-hover:bg-primary/10 transition-all duration-700"></div>
+</div>
+<!-- Bulk Import Section -->
+<div class="md:col-span-4 bg-surface-container-high border-2 border-dashed border-outline-variant/20 rounded-xl flex flex-col items-center justify-center p-8 text-center hover:border-primary/50 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-primary">upload_file</span>
+</div>
+<h3 class="text-lg font-bold">Bulk Import</h3>
+<p class="text-xs text-on-surface-variant mt-2 px-4">Drop CSV, XLSX, or JSON signals to sync with your broadcast network.</p>
+<button class="mt-6 text-xs font-bold text-primary uppercase tracking-widest border-b border-primary/30 hover:border-primary pb-1 transition-all">Select Files</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<!-- Sidebar Filters -->
+<aside class="lg:col-span-1 space-y-6">
+<div>
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4 px-2">Segments</h4>
+<div class="space-y-1">
+<button class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-primary/10 text-primary group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="text-sm font-medium">All Contacts</span>
+</div>
+<span class="text-[10px] font-bold bg-primary/20 px-2 py-0.5 rounded-full">12.8k</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-900 text-on-surface-variant group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+<span class="text-sm font-medium">Q4 Promotion</span>
+</div>
+<span class="text-[10px] font-bold bg-slate-800 px-2 py-0.5 rounded-full">2.4k</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-900 text-on-surface-variant group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+<span class="text-sm font-medium">High Priority Leads</span>
+</div>
+<span class="text-[10px] font-bold bg-slate-800 px-2 py-0.5 rounded-full">842</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-900 text-on-surface-variant group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="text-sm font-medium">Inactive (90d+)</span>
+</div>
+<span class="text-[10px] font-bold bg-slate-800 px-2 py-0.5 rounded-full">1.1k</span>
+</button>
+</div>
+</div>
+<div class="pt-6 border-t border-slate-900">
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4 px-2">Common Tags</h4>
+<div class="flex flex-wrap gap-2 px-2">
+<span class="px-2.5 py-1 rounded-md bg-slate-900 text-[10px] text-blue-300 font-bold uppercase tracking-tighter border border-blue-400/10">VIP</span>
+<span class="px-2.5 py-1 rounded-md bg-slate-900 text-[10px] text-emerald-400 font-bold uppercase tracking-tighter border border-emerald-400/10">Retained</span>
+<span class="px-2.5 py-1 rounded-md bg-slate-900 text-[10px] text-orange-400 font-bold uppercase tracking-tighter border border-orange-400/10">Follow-up</span>
+<span class="px-2.5 py-1 rounded-md bg-slate-900 text-[10px] text-purple-400 font-bold uppercase tracking-tighter border border-purple-400/10">Conference</span>
+<button class="px-2.5 py-1 rounded-md bg-slate-950 text-[10px] text-slate-500 font-bold uppercase tracking-tighter border border-slate-800 hover:border-slate-600 transition-colors">+ Add Tag</button>
+</div>
+</div>
+</aside>
+<!-- Audience Directory Table -->
+<div class="lg:col-span-3">
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-2xl shadow-black/50">
+<!-- Table Header Tools -->
+<div class="px-6 py-4 flex items-center justify-between border-b border-slate-900">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold">Audience Directory</span>
+<div class="h-4 w-[1px] bg-slate-800"></div>
+<span class="text-xs text-slate-500 font-medium">Showing 50 of 12,840</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-slate-900 text-slate-400"><span class="material-symbols-outlined text-xl">filter_list</span></button>
+<button class="p-2 rounded-lg hover:bg-slate-900 text-slate-400"><span class="material-symbols-outlined text-xl">download</span></button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Signal / Name</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Contact Info</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Tags</th>
+<th class="px-6 py-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Last Activity</th>
+<th class="px-6 py-4 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-900/50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center font-bold text-primary">JS</div>
+<div>
+<div class="text-sm font-bold">Julian Sterling</div>
+<div class="text-[10px] text-slate-500 font-medium">Broadcast Manager</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs text-on-surface-variant font-medium">julian@sterling-media.com</div>
+<div class="text-[10px] text-slate-500 mt-1">+1 (555) 012-9984</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded bg-blue-600/10 text-blue-300 text-[10px] font-bold uppercase">VIP</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold uppercase">Q4</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-400">2h ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-blue-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center font-bold text-secondary">EP</div>
+<div>
+<div class="text-sm font-bold">Elena Petrov</div>
+<div class="text-[10px] text-slate-500 font-medium">Lead Anchor</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs text-on-surface-variant font-medium">elena.p@globalnews.tv</div>
+<div class="text-[10px] text-slate-500 mt-1">+1 (555) 019-3321</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded bg-emerald-600/10 text-emerald-400 text-[10px] font-bold uppercase">Retained</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-400">1d ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-blue-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/30 flex items-center justify-center font-bold text-tertiary">MK</div>
+<div>
+<div class="text-sm font-bold">Marcus Kane</div>
+<div class="text-[10px] text-slate-500 font-medium">Producer</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs text-on-surface-variant font-medium">m.kane@nexus-audio.com</div>
+<div class="text-[10px] text-slate-500 mt-1">+1 (555) 011-4455</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded bg-blue-600/10 text-blue-300 text-[10px] font-bold uppercase">VIP</span>
+<span class="px-2 py-0.5 rounded bg-orange-600/10 text-orange-400 text-[10px] font-bold uppercase">Follow-up</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-400">4d ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-blue-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center font-bold text-on-surface-variant">SC</div>
+<div>
+<div class="text-sm font-bold">Sarah Chen</div>
+<div class="text-[10px] text-slate-500 font-medium">Marketing Strategist</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs text-on-surface-variant font-medium">s.chen@horizon-broadcasting.io</div>
+<div class="text-[10px] text-slate-500 mt-1">+1 (555) 015-8822</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded bg-purple-600/10 text-purple-400 text-[10px] font-bold uppercase">Conference</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-slate-400">1w ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-blue-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-slate-900">
+<button class="text-xs font-bold text-slate-500 hover:text-primary transition-colors flex items-center gap-1 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span> Previous
+                            </button>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-900 text-xs font-bold text-slate-400 transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-900 text-xs font-bold text-slate-400 transition-colors">3</button>
+<span class="px-2 text-slate-600">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-slate-900 text-xs font-bold text-slate-400 transition-colors">25</button>
+</div>
+<button class="text-xs font-bold text-slate-500 hover:text-primary transition-colors flex items-center gap-1">
+                                Next <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-6 px-8 flex flex-col md:flex-row justify-between items-center border-t border-slate-900 mt-auto bg-slate-950">
+<span class="text-[11px] uppercase tracking-widest text-slate-600 mb-4 md:mb-0">© 2024 The Broadcast Authority. All rights reserved.</span>
+<div class="flex gap-6">
+<a class="text-[11px] uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-colors" href="#">Privacy Policy</a>
+<a class="text-[11px] uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-colors" href="#">Terms of Service</a>
+<a class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold flex items-center gap-2" href="#">
+<span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> System Status
+                </a>
+</div>
+</footer>
+</main>
+</body></html>

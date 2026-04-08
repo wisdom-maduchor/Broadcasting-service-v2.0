@@ -1,0 +1,72 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-lowest": "#060e20",
+        "on-background": "#dae2fd",
+        "secondary-container": "#41495c",
+        "on-surface-variant": "#c4c5d9",
+        "on-surface": "#dae2fd",
+        "surface-container-highest": "#2d3449",
+        "primary": "#b7c4ff",
+        "secondary-fixed-dim": "#bec6dd",
+        "on-tertiary-container": "#c1ffca",
+        "tertiary-fixed": "#62ff96",
+        "on-secondary-fixed": "#131b2c",
+        "surface-dim": "#0b1326",
+        "error-container": "#93000a",
+        "inverse-on-surface": "#283044",
+        "tertiary-fixed-dim": "#00e475",
+        "background": "#0b1326",
+        "secondary-fixed": "#dae2fa",
+        "surface-tint": "#b7c4ff",
+        "surface-bright": "#31394d",
+        "on-primary-container": "#eeefff",
+        "surface": "#0b1326",
+        "surface-container": "#171f33",
+        "primary-fixed": "#dce1ff",
+        "on-error": "#690005",
+        "on-tertiary": "#003918",
+        "on-error-container": "#ffdad6",
+        "surface-container-low": "#131b2e",
+        "on-tertiary-fixed": "#00210b",
+        "on-tertiary-fixed-variant": "#005226",
+        "on-secondary-fixed-variant": "#3f4759",
+        "tertiary": "#00e475",
+        "outline-variant": "#434656",
+        "inverse-primary": "#054de9",
+        "inverse-surface": "#dae2fd",
+        "secondary": "#bec6dd",
+        "on-primary-fixed": "#001551",
+        "on-secondary-container": "#b0b8ce",
+        "primary-container": "#285ef8",
+        "error": "#ffb4ab",
+        "on-primary-fixed-variant": "#0039b4",
+        "primary-fixed-dim": "#b7c4ff",
+        "surface-variant": "#2d3449",
+        "on-primary": "#002680",
+        "surface-container-high": "#222a3d",
+        "tertiary-container": "#007e3e",
+        "on-secondary": "#283042",
+        "outline": "#8e90a2"
+      },
+      borderRadius: {
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
+      },
+      fontFamily: {
+        headline: ["Manrope"],
+        body: ["Inter"],
+        label: ["Inter"]
+      }
+    },
+  },
+  plugins: [],
+}

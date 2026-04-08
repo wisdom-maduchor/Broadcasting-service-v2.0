@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campaign Management | The Broadcast Authority</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#060e20",
+                    "on-background": "#dae2fd",
+                    "secondary-container": "#41495c",
+                    "on-surface-variant": "#c4c5d9",
+                    "on-surface": "#dae2fd",
+                    "surface-container-highest": "#2d3449",
+                    "primary": "#b7c4ff",
+                    "secondary-fixed-dim": "#bec6dd",
+                    "on-tertiary-container": "#c1ffca",
+                    "tertiary-fixed": "#62ff96",
+                    "on-secondary-fixed": "#131b2c",
+                    "surface-dim": "#0b1326",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-fixed-dim": "#00e475",
+                    "background": "#0b1326",
+                    "secondary-fixed": "#dae2fa",
+                    "surface-tint": "#b7c4ff",
+                    "surface-bright": "#31394d",
+                    "on-primary-container": "#eeefff",
+                    "surface": "#0b1326",
+                    "surface-container": "#171f33",
+                    "primary-fixed": "#dce1ff",
+                    "on-error": "#690005",
+                    "on-tertiary": "#003918",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#131b2e",
+                    "on-tertiary-fixed": "#00210b",
+                    "on-tertiary-fixed-variant": "#005226",
+                    "on-secondary-fixed-variant": "#3f4759",
+                    "tertiary": "#00e475",
+                    "outline-variant": "#434656",
+                    "inverse-primary": "#054de9",
+                    "inverse-surface": "#dae2fd",
+                    "secondary": "#bec6dd",
+                    "on-primary-fixed": "#001551",
+                    "on-secondary-container": "#b0b8ce",
+                    "primary-container": "#285ef8",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed-variant": "#0039b4",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "surface-variant": "#2d3449",
+                    "on-primary": "#002680",
+                    "surface-container-high": "#222a3d",
+                    "tertiary-container": "#007e3e",
+                    "on-secondary": "#283042",
+                    "outline": "#8e90a2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.7);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/30">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full h-screen w-64 border-r border-slate-800/50 bg-slate-950 z-[60]">
+<div class="p-6">
+<div class="text-lg font-black text-blue-400 uppercase tracking-widest brand-font">Broadcast Authority</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Live Signal Active</div>
+</div>
+<nav class="flex-1 mt-4 px-2 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-blue-600/10 text-blue-400 border-r-4 border-blue-400 py-3 px-4 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="text-sm font-medium">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="text-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="contacts">contacts</span>
+<span class="text-sm">Contacts</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 py-3 px-4 hover:bg-slate-900 hover:text-blue-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="text-sm">User Management</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary py-3 px-4 rounded-lg flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Broadcast
+            </button>
+</div>
+<div class="border-t border-slate-900 p-4 space-y-1">
+<a class="flex items-center gap-3 text-slate-500 py-2 px-4 hover:text-slate-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-xs uppercase tracking-widest">Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 py-2 px-4 hover:text-slate-300 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-xs uppercase tracking-widest">Settings</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-slate-950/80 backdrop-blur-xl lg:pl-72">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold tracking-tighter text-blue-400 brand-font">The Broadcast Authority</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-slate-900/50 rounded-full px-4 py-1.5 border border-outline-variant/15">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 text-on-surface placeholder:text-slate-500 w-64" placeholder="Search campaigns..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-400 hover:bg-slate-800/50 rounded-full transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:bg-slate-800/50 rounded-full transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-primary/20">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="professional headshot of a media executive in a dark suit against a minimalist studio background with cool lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOlt9KAcASEKF-A8avNrfqwPAss3PvD5DW5bqlCU4AH4z-5JhOp75Xuzw85OhxE8g8SK-hq5SoFtYH0GG_7ng58pjS1ChnzC58i06Up4cyY9dpOqroxw5nNZmGBoGJw2gRdEouetwMUy8gDw-K2ZOz0zf0QsQ3DW_eDsauFB1W6dIODIABI2yFCPCc-uu9dyBM4244A8BkwRGNWdUeDRM4GHn2uOso66IiFcVit3E1skN8r7UIMLnPzcCTc32s5GcSjvfhOVRCT76T"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="lg:pl-64 pt-16 min-h-screen">
+<div class="p-8 max-w-[1400px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h2 class="text-4xl font-extrabold tracking-tight brand-font text-on-surface mb-2">Campaign Coordinations</h2>
+<p class="text-slate-400 max-w-2xl leading-relaxed">Manage your multi-channel signal distribution. Monitor real-time status and control execution across the global network.</p>
+</div>
+<button class="flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary-container px-6 py-3 rounded-lg font-bold text-sm uppercase tracking-wider shadow-lg shadow-primary/10 transition-all hover:brightness-110 active:scale-95">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                    New Coordination
+                </button>
+</div>
+<!-- Filters & Controls -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest bg-primary text-on-primary shadow-md">All Signals</button>
+<button class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-slate-400 hover:bg-slate-900 transition-colors border border-outline-variant/15">Voice</button>
+<button class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-slate-400 hover:bg-slate-900 transition-colors border border-outline-variant/15">SMS</button>
+<button class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-slate-400 hover:bg-slate-900 transition-colors border border-outline-variant/15">Email</button>
+<button class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest text-slate-400 hover:bg-slate-900 transition-colors border border-outline-variant/15">Fax</button>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-1 rounded-lg">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<div class="h-4 w-px bg-slate-800"></div>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="sort">sort</span>
+</button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-2xl shadow-blue-900/5">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 border-b border-outline-variant/10">
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Campaign Name</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 text-center">Channel</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Status</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Start Date</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 text-right">Execution</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-900/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Q4 Strategy" class="w-full h-full object-cover" data-alt="abstract digital visualization of data streams and financial charts with blue neon accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZCm_GlJeGGxUtkuyjUvq6qEPOLtuTc1M0d38_z5iDAix8sSaaPnbLUjEHm2lCV2lxUGrwGxiQk8h127cF-54PTE5AUqM2FO0fnpCPLuat3fREXnt3sHKdCrD0e6T81JWxaRVcpEftdjBxwzjOQFxPtMUrFvylokzGU6A2tDUPNm7aFyBCkl9Lrns2iKzhrwyBm4MgAzJHFPwY88IGmAnX5UKvdgrKKDrriaYvZP3laCznyDs3gO8dPAG_UhEwrFUaNmubqPv4heG4"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Q4 Global Outreach Strategy</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">ID: #BA-9921</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="phone_in_talk">phone_in_talk</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_rgba(0,228,117,0.5)]"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-tertiary">Active</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-slate-300">Oct 12, 2024</div>
+<div class="text-[10px] text-slate-500 uppercase">09:00 AM UTC</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Pause">
+<span class="material-symbols-outlined" data-icon="pause">pause</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error/10 rounded-lg transition-all" title="Stop">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+</button>
+<div class="w-px h-4 bg-slate-800 mx-1"></div>
+<button class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-outline-variant/30 rounded text-slate-400 hover:bg-slate-800 hover:text-on-surface transition-all">Edit</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-900/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Customer Retention" class="w-full h-full object-cover" data-alt="geometric patterns of orange and blue light representing network nodes and connectivity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuHhcibrB33SnSQXJYBsD6ht1328N8-2dBCisWdEmcFoQsH51sYiY9ZLVmsjEGlwxqs3HiW46BFnPndjQRI2F0MobGwnbQx7LigH6Hl_qyoA7LmWzRHsp2WAps3B--2uXt8Z583zhgK8nyNhYBnBrYEY9xT4YVgaT1iBRP7Fe7f8k8KvPIzZvuvqArgHwP_0HJ6ucWKjvvwVEmi4leSqT0vgFM4fSwWKzswSpDPsW_EpUQj_kv2Yj6d6DM_WZ5Gme_O4aKqJOHvQIe"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Customer Retention Blast</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">ID: #BA-9844</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="sms">sms</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-slate-600"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-400">Paused</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-slate-300">Oct 15, 2024</div>
+<div class="text-[10px] text-slate-500 uppercase">14:30 PM UTC</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-tertiary hover:bg-tertiary/10 rounded-lg transition-all" title="Play">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error/10 rounded-lg transition-all" title="Stop">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+</button>
+<div class="w-px h-4 bg-slate-800 mx-1"></div>
+<button class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-outline-variant/30 rounded text-slate-400 hover:bg-slate-800 hover:text-on-surface transition-all">Edit</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-900/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Crisis Notification" class="w-full h-full object-cover" data-alt="dramatic dark background with glowing red alert symbols and flowing data binary code" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKjDj8rSd3Hza4-ZkQhYKqmBsfHfm-VIYNHMUyYguZ0aYXs4SB6CiLiDwI27vhXK4eOrzj7GhTmc9jfqyHOTelWuc6wkqB6AtjQj3rlezOfLIIOoVJy_bWzM9ye3N7Uf2NsHaMo_WCQbu4Lp7gqohMQfY0IPSVNYdaaAbqc1XezHrxJcrdS-XhwrZ0v45bHSWSy--Tdr9voxsALyRHz4DMQRBu1youWSIvSXubVYmZ-FY4PEhm840cnM-n29ImDfTwDn-94FVoRC5D"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Emergency Protocol A-1</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">ID: #BA-1102</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<div class="flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-slate-400 text-xs" data-icon="phone_in_talk">phone_in_talk</span>
+<span class="material-symbols-outlined text-slate-400 text-xs" data-icon="sms">sms</span>
+<span class="material-symbols-outlined text-slate-400 text-xs" data-icon="mail">mail</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-slate-500"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">Completed</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-slate-300">Sep 28, 2024</div>
+<div class="text-[10px] text-slate-500 uppercase">00:01 AM UTC</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-700 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="p-2 text-slate-700 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+</button>
+<div class="w-px h-4 bg-slate-800 mx-1"></div>
+<button class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-outline-variant/30 rounded text-slate-400 hover:bg-slate-800 hover:text-on-surface transition-all">Review</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-900/40 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Analytic Survey" class="w-full h-full object-cover" data-alt="clean minimal UI dashboard elements with vibrant purple and green accents on a dark slate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz_H1M6EKP7Fp9BBOOuqGIQgzUqioxHjAtc336r_y6wo4fzClVfpZnl5hKQTwsCL523ql9_S09NN2_MgSNCvH8bX6lXzCae0CgFQ848XDFtNnwci6ZagqVwxtYPwtgZi4-8ZvNC504GKcvTXdus3DYN9TY8ztLCyXcZtALn3_zTsypJhjMuJZ0nzIxbtpYJ1J-mwuiebh2jZTOsuvYpR0ObcnlDCuHdh3PNqmchGO22f8mJqoZJj5q0NSmy0ldWvs5uj_fwPzQnALz"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface group-hover:text-primary transition-colors">Annual System Satisfaction</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">ID: #BA-9201</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="mail">mail</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_rgba(0,228,117,0.5)]"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-tertiary">Active</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm text-slate-300">Oct 20, 2024</div>
+<div class="text-[10px] text-slate-500 uppercase">11:00 AM UTC</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Pause">
+<span class="material-symbols-outlined" data-icon="pause">pause</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error/10 rounded-lg transition-all" title="Stop">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+</button>
+<div class="w-px h-4 bg-slate-800 mx-1"></div>
+<button class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest border border-outline-variant/30 rounded text-slate-400 hover:bg-slate-800 hover:text-on-surface transition-all">Edit</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 flex items-center justify-between bg-surface-container-high/30">
+<div class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Showing 1-4 of 128 campaigns</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 hover:text-on-surface disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-on-surface">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Analytics Teaser (Asymmetric Section) -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2 glass-panel p-8 rounded-xl border border-outline-variant/10 relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="text-xl font-bold brand-font mb-4">Signal Integrity Overview</h3>
+<div class="h-32 flex items-end gap-1">
+<!-- Faux Bar Chart -->
+<div class="flex-1 bg-primary/20 rounded-t h-[40%] group-hover:h-[60%] transition-all duration-700"></div>
+<div class="flex-1 bg-primary/20 rounded-t h-[55%] group-hover:h-[45%] transition-all duration-700"></div>
+<div class="flex-1 bg-primary/20 rounded-t h-[70%] group-hover:h-[85%] transition-all duration-700"></div>
+<div class="flex-1 bg-primary/40 rounded-t h-[65%] group-hover:h-[55%] transition-all duration-700"></div>
+<div class="flex-1 bg-primary/20 rounded-t h-[80%] group-hover:h-[95%] transition-all duration-700"></div>
+<div class="flex-1 bg-primary/60 rounded-t h-[90%] group-hover:h-[80%] transition-all duration-700"></div>
+<div class="flex-1 bg-primary rounded-t h-[95%] group-hover:h-[100%] transition-all duration-700"></div>
+</div>
+<div class="mt-4 flex justify-between text-[10px] font-bold uppercase tracking-widest text-slate-500">
+<span>00:00</span>
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+<span>LIVE</span>
+</div>
+</div>
+<div class="absolute top-0 right-0 p-8">
+<div class="text-right">
+<div class="text-3xl font-black text-primary tracking-tighter">99.98%</div>
+<div class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Global Uptime</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high p-8 rounded-xl border border-outline-variant/10 flex flex-col justify-center">
+<span class="material-symbols-outlined text-tertiary mb-4 text-4xl" data-icon="broadcast_on_home">broadcast_on_home</span>
+<h3 class="text-lg font-bold brand-font mb-2">Network Status</h3>
+<p class="text-sm text-slate-400 leading-relaxed mb-6">All 12 broadcasting hubs are reporting nominal latencies. Signal redundancy is at 100% capacity.</p>
+<a class="text-xs font-bold uppercase tracking-widest text-primary hover:underline underline-offset-4" href="#">View System Health</a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="lg:pl-64 bg-slate-950 border-t border-slate-900">
+<div class="w-full py-6 px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+<div class="text-slate-600 text-[11px] uppercase tracking-widest">
+                © 2024 The Broadcast Authority. All rights reserved.
+            </div>
+<div class="flex gap-6">
+<a class="text-[11px] uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-colors" href="#">Privacy Policy</a>
+<a class="text-[11px] uppercase tracking-widest text-slate-600 hover:text-slate-300 transition-colors" href="#">Terms of Service</a>
+<a class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold hover:text-emerald-300 transition-colors flex items-center gap-2" href="#">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    System Status
+                </a>
+</div>
+</div>
+</footer>
+</body></html>

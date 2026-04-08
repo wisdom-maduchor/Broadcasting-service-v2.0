@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Broadcast Authority | High-Stakes Communication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#060e20",
+                        "on-background": "#dae2fd",
+                        "secondary-container": "#41495c",
+                        "on-surface-variant": "#c4c5d9",
+                        "on-surface": "#dae2fd",
+                        "surface-container-highest": "#2d3449",
+                        "primary": "#b7c4ff",
+                        "secondary-fixed-dim": "#bec6dd",
+                        "on-tertiary-container": "#c1ffca",
+                        "tertiary-fixed": "#62ff96",
+                        "on-secondary-fixed": "#131b2c",
+                        "surface-dim": "#0b1326",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#283044",
+                        "tertiary-fixed-dim": "#00e475",
+                        "background": "#0b1326",
+                        "secondary-fixed": "#dae2fa",
+                        "surface-tint": "#b7c4ff",
+                        "surface-bright": "#31394d",
+                        "on-primary-container": "#eeefff",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "primary-fixed": "#dce1ff",
+                        "on-error": "#690005",
+                        "on-tertiary": "#003918",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary-fixed": "#00210b",
+                        "on-tertiary-fixed-variant": "#005226",
+                        "on-secondary-fixed-variant": "#3f4759",
+                        "tertiary": "#00e475",
+                        "outline-variant": "#434656",
+                        "inverse-primary": "#054de9",
+                        "inverse-surface": "#dae2fd",
+                        "secondary": "#bec6dd",
+                        "on-primary-fixed": "#001551",
+                        "on-secondary-container": "#b0b8ce",
+                        "primary-container": "#285ef8",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#0039b4",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-variant": "#2d3449",
+                        "on-primary": "#002680",
+                        "surface-container-high": "#222a3d",
+                        "tertiary-container": "#007e3e",
+                        "on-secondary": "#283042",
+                        "outline": "#8e90a2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layering {
+            background: linear-gradient(180deg, #0b1326 0%, #131b2e 100%);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #b7c4ff 0%, #285ef8 100%);
+        }
+        .glass-panel {
+            background: rgba(45, 52, 73, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-slate-950/80 backdrop-blur-xl transition-all duration-300">
+<div class="text-xl font-bold tracking-tighter text-blue-400 font-headline uppercase">The Broadcast Authority</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-blue-400 border-b-2 border-blue-400 pb-1 font-label text-[0.75rem] uppercase tracking-widest" href="#">Home</a>
+<a class="text-slate-400 hover:text-slate-200 font-label text-[0.75rem] uppercase tracking-widest hover:bg-slate-800/50 transition-all duration-300" href="#">Services</a>
+<a class="text-slate-400 hover:text-slate-200 font-label text-[0.75rem] uppercase tracking-widest hover:bg-slate-800/50 transition-all duration-300" href="#">Contact</a>
+<a class="text-slate-400 hover:text-slate-200 font-label text-[0.75rem] uppercase tracking-widest hover:bg-slate-800/50 transition-all duration-300" href="#">Dashboard</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-slate-200 text-sm font-medium">Log In / Get Started</button>
+<button class="hero-gradient text-on-primary px-6 py-2 rounded-lg font-label text-[0.75rem] font-bold uppercase tracking-widest scale-95 active:opacity-80 transition-all">Create Campaign</button>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center px-8 overflow-hidden bg-surface">
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+<img alt="digital-signal-abstract" class="w-full h-full object-cover" data-alt="abstract digital data waves flowing through a dark space with neon blue light trails and glowing particles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlEMoImSMqJXnQnYWtVcBYbPRWCh0ftNmAnmOV8hs-sWiVBZIFPUGwVPNkdKFf9l4b7xLAkWmEq_JDPhE9VSB7gf2WXPsNNWQJKiuuMCRd4U3yt32atlYVLNvzrKQ2BgRRlp190YQmCHUyIRAzNUhTmnU-W0OMEsDp-9b37jzpE6-WX5P8ElOZCTX-A8EF7q8tQJCHGYJxbF4IIRhoIWYk5SEEZD7d6-jPrpImWmaj2mFtx1kc7YBnVp9vWRsKEtHq7WB2SRVIX60U"/>
+</div>
+<div class="container mx-auto relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+<div class="max-w-2xl">
+<span class="inline-block px-4 py-1 rounded-full bg-primary-container/20 text-primary border border-primary/20 font-label text-[0.6875rem] uppercase tracking-[0.15em] mb-6">Live Signal Active</span>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-tight mb-8">
+                        The Infrastructure of <span class="text-primary italic">Absolute</span> Clarity.
+                    </h1>
+<p class="text-on-surface-variant text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
+                        High-stakes broadcasting for modern enterprises. Seamlessly deploy Voice, SMS, Email, and Fax signals through a single editorial-grade command center.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="hero-gradient text-on-primary px-8 py-4 rounded-lg font-label text-[0.875rem] font-bold uppercase tracking-widest hover:shadow-[0_0_30px_rgba(40,94,248,0.4)] transition-all">Start Now</button>
+<button class="border border-outline-variant/40 hover:bg-surface-container-high px-8 py-4 rounded-lg font-label text-[0.875rem] font-bold uppercase tracking-widest text-on-surface transition-all">Learn More</button>
+</div>
+</div>
+<div class="hidden lg:block relative">
+<div class="glass-panel p-8 rounded-xl border border-outline-variant/15 shadow-2xl relative z-20">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline text-xl text-primary font-bold">Network Throughput</h3>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="font-label text-[0.6875rem] uppercase tracking-widest text-tertiary">Live Monitor</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="h-1 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full hero-gradient w-[85%]"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="text-on-surface-variant font-label text-[0.625rem] uppercase mb-1">Success Rate</div>
+<div class="text-2xl font-bold text-on-surface">99.98%</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="text-on-surface-variant font-label text-[0.625rem] uppercase mb-1">Active Signals</div>
+<div class="text-2xl font-bold text-on-surface">12.4k</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative back elements -->
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -z-10"></div>
+</div>
+</div>
+</section>
+<!-- Benefits Section: Tonal Layering -->
+<section class="py-24 bg-surface-container-low">
+<div class="container mx-auto px-8">
+<div class="text-center max-w-3xl mx-auto mb-20">
+<h2 class="font-headline text-3xl md:text-4xl font-bold mb-4">Precision-Engineered Channels</h2>
+<p class="text-on-surface-variant font-body">Every signal is optimized for maximum deliverability and impact across our global infrastructure.</p>
+</div>
+<div class="grid md:grid-cols-4 gap-8">
+<!-- Voice -->
+<div class="bg-surface p-8 rounded-lg border border-outline-variant/5 hover:border-primary/30 transition-all duration-500 group">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:scale-110 transition-transform" data-icon="settings_voice">settings_voice</span>
+<h4 class="font-headline text-xl font-bold mb-3">Broadcast Voice</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">High-fidelity voice automated signaling with zero-latency global routing.</p>
+</div>
+<!-- SMS -->
+<div class="bg-surface p-8 rounded-lg border border-outline-variant/5 hover:border-primary/30 transition-all duration-500 group">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:scale-110 transition-transform" data-icon="sms">sms</span>
+<h4 class="font-headline text-xl font-bold mb-3">Smart SMS</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Tier-1 direct connections ensuring your message hits the handset in seconds.</p>
+</div>
+<!-- Email -->
+<div class="bg-surface p-8 rounded-lg border border-outline-variant/5 hover:border-primary/30 transition-all duration-500 group">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:scale-110 transition-transform" data-icon="mail">mail</span>
+<h4 class="font-headline text-xl font-bold mb-3">Verified Email</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Enterprise-grade deliverability with automated reputation management.</p>
+</div>
+<!-- Fax -->
+<div class="bg-surface p-8 rounded-lg border border-outline-variant/5 hover:border-primary/30 transition-all duration-500 group">
+<span class="material-symbols-outlined text-primary text-4xl mb-6 group-hover:scale-110 transition-transform" data-icon="fax">fax</span>
+<h4 class="font-headline text-xl font-bold mb-3">Legacy Fax</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Modern IP-based faxing for industries where physical records remain vital.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-24 bg-surface">
+<div class="container mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-surface-container-low rounded-xl overflow-hidden min-h-[400px] relative group">
+<img alt="analytics-interface" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" data-alt="sophisticated data analytics dashboard with glowing blue bar charts and line graphs on a dark interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlVNVDOszPkYCRuS7Ogh4-TdhGeJ0Xb0KnwK3g6aaKkOv2WDi-qaLp66WojB_g0Bo6xM0tDj3Xd02IQs4KYlFeFTJQjzko8aS06T6CAdXHZbOxDq5IbXsH1-Nxm9CJwfdtIiVqHanJ7w2TPJqVmO9fkqAQk7VrmzwT1iXtHtufAO_lRNFETapmx99GbYwm62qCYoLWS_qqq91G27dFzTrshWfVFrga3RNgP1YysVqm62ijb2KUv0yzN2fevRs0X9RYFUHSAUrs3TUA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10">
+<h3 class="font-headline text-3xl font-bold mb-4">Real-time Analytics Engine</h3>
+<p class="text-on-surface-variant max-w-md">Track every byte of data as it traverses our network. Visual precision for high-stakes decision making.</p>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl p-10 flex flex-col justify-center">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Ironclad Security</h3>
+<p class="text-on-surface-variant">End-to-end encryption and multi-factor authentication protect your most sensitive broadcast signals.</p>
+</div>
+<div class="bg-surface-container-high rounded-xl p-10 flex flex-col justify-center">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary" data-icon="speed">speed</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">99.9% Uptime</h3>
+<p class="text-on-surface-variant">Our distributed edge network ensures your signals never go dark, no matter the volume.</p>
+</div>
+<div class="md:col-span-2 bg-surface-container-low rounded-xl overflow-hidden min-h-[400px] relative group">
+<img alt="api-integration" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" data-alt="close up of clean computer code on a dark screen with vibrant syntax highlighting in blue and green tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb2FWKdGmOpMkqK85kzkUQE-G93CCXWtJJw5e-jVhHn2Lewz3xPTE46tU2CqKEG92LGwDPB9xV8w5GFh0k-IE1NIIrl6I2hOPh-1Unt9gVbOTyGdrAM-fH5i2u8HaVnRakKnw8WM7rhaf5m9z82gD63epd_HEq4SV3mfzeYCh1G5033SlHnkoQYPW8bKawpQvFPzBFml5RpjZO3Xqe2p7tMPjdh5ysqFLRbkP2iDn4hHJiA_8L-OdZzdRHb9Nz6CsbZ8HVAm2E-nbe"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10">
+<h3 class="font-headline text-3xl font-bold mb-4">Developer-First API</h3>
+<p class="text-on-surface-variant max-w-md">Integrate our broadcast engine into your existing stack with three lines of code. Built for scale.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Get Started Section (Step 1, 2, 3) -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="container mx-auto px-8">
+<div class="flex flex-col md:flex-row items-end justify-between mb-16">
+<div class="max-w-xl">
+<h2 class="font-headline text-4xl font-bold mb-4">Operationalize Your Signal</h2>
+<p class="text-on-surface-variant">Three steps from account creation to your first global broadcast.</p>
+</div>
+<div class="h-[2px] flex-grow mx-8 bg-outline-variant/10 hidden md:block mb-4"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-12 relative">
+<!-- Line decoration -->
+<div class="absolute top-12 left-0 w-full h-[1px] bg-gradient-to-r from-primary/50 via-outline-variant/10 to-transparent hidden md:block"></div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-surface border border-primary text-primary font-bold rounded-full flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(183,196,255,0.2)]">1</div>
+<h4 class="font-headline text-xl font-bold mb-3 uppercase tracking-tighter">Authenticate</h4>
+<p class="text-on-surface-variant leading-relaxed">Establish your enterprise credentials and configure your secure transmission environment.</p>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-surface border border-primary text-primary font-bold rounded-full flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(183,196,255,0.2)]">2</div>
+<h4 class="font-headline text-xl font-bold mb-3 uppercase tracking-tighter">Draft &amp; Test</h4>
+<p class="text-on-surface-variant leading-relaxed">Compose your message across Voice, SMS, or Email and use our sandbox to verify signal integrity.</p>
+</div>
+<div class="relative z-10">
+<div class="w-12 h-12 bg-primary text-on-primary font-bold rounded-full flex items-center justify-center mb-8 shadow-[0_0_20px_rgba(40,94,248,0.4)]">3</div>
+<h4 class="font-headline text-xl font-bold mb-3 uppercase tracking-tighter">Broadcast</h4>
+<p class="text-on-surface-variant leading-relaxed">Trigger your campaign. Watch real-time delivery metrics update as your message reaches the world.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 bg-surface px-8">
+<div class="container mx-auto">
+<div class="hero-gradient rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48 blur-[80px]"></div>
+<div class="relative z-10">
+<h2 class="font-headline text-4xl md:text-6xl font-extrabold text-on-primary mb-8 tracking-tighter">Ready to take the airwaves?</h2>
+<p class="text-on-primary/80 text-lg mb-10 max-w-2xl mx-auto">Join the world's leading brands who rely on The Broadcast Authority for mission-critical communications.</p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="bg-on-primary text-primary-container px-10 py-5 rounded-lg font-label text-[1rem] font-black uppercase tracking-widest hover:bg-on-background transition-colors">Get Started Free</button>
+<button class="bg-primary-container/20 border border-on-primary/30 text-on-primary px-10 py-5 rounded-lg font-label text-[1rem] font-black uppercase tracking-widest hover:bg-primary-container/40 transition-colors">Contact Sales</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center bg-slate-950 border-t border-slate-900">
+<div class="flex items-center gap-8 mb-6 md:mb-0">
+<span class="text-slate-600 font-label text-[11px] uppercase tracking-widest">© 2024 The Broadcast Authority. All rights reserved.</span>
+</div>
+<div class="flex gap-8">
+<a class="text-slate-600 hover:text-slate-300 font-label text-[11px] uppercase tracking-widest transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-600 hover:text-slate-300 font-label text-[11px] uppercase tracking-widest transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-600 hover:text-slate-300 font-label text-[11px] uppercase tracking-widest transition-colors flex items-center gap-2" href="#">
+<div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                System Status
+            </a>
+</div>
+</footer>
+</body></html>
